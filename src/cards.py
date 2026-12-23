@@ -4,7 +4,7 @@ def apply(s):
         nonlocal s
         c=s.count(a);assert c==n,(a[:90],c);s=s.replace(a,k)
     z("/* ========= 聖誕造型 ========= */",open('cards_data.js').read()+"\n/* ========= 聖誕造型 ========= */")
-    z(" return{thumb,reskin,gridTurn,",open('mech.js').read()+"\n return{cardArt,thumb,reskin,gridTurn,")
+    z(" return{thumb,benchDo,reskin,gridTurn,",open('mech.js').read()+"\n return{cardArt,thumb,benchDo,reskin,gridTurn,")
     z("/* 送餐點換五星 */",open('cards_ui.js').read()+"\n/* 送餐點換五星 */")
     z("const TB={prep:'備料',","const TB={prep:'備料',card:'聯名卡',")
     z("TB[k]+(k=='rev'&&un?`（${un}）`:'')","TB[k]+(k=='rev'&&un?`（${un}）`:k=='card'?`（${S.cp}）`:'')")
