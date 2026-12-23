@@ -10,7 +10,8 @@
 - `src/index2d.html`：遊戲規則、介面與 2D 畫面
 - `src/w3.js`：3D 場景、料理台與備料小遊戲
 - `src/sound.js`：音效與背景音樂（即時合成，沒有音檔）
-- `src/build.py`：把上面三個檔案組成 `index.html`
+- `src/xmas.py`：聖誕造型（換裝、佈置、限定餐點），建置時套上去
+- `src/build.py`：把上面的檔案組成 `index.html`
 - `lib/three.min.js`：three.js r160（MIT 授權）
 
 ## 修改後重新產生

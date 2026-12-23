@@ -232,7 +232,7 @@ r("{const h=hint(),t=","{let h=hint();const t=")
 r("if(mob()&&t&&(t!=D.tab||fold))a.push(btn('hint',t,h.replace('。',''),'glow'))","if(wb3())h=h.replace(/到廚房|到組裝台/,W3.bon?'':'到料理台').replace('廚房有','料理台有').replace('廚房煎台','煎台');if(wb3()?t&&(t=='pos')==W3.bon:mob()&&t&&(t!=D.tab||fold))a.push(btn('hint',t,h.replace('。',''),'glow'))")
 r("put('#wt',[['pos','櫃台',nq],","put('#wt',(wb3()?[['pos','店內櫃台',nq],['bench','料理台',nd]]:[['pos','櫃台',nq],")
 r("&&MENU[i.k].k=='b').length]].map(","&&MENU[i.k].k=='b').length]]).map(")
-r("hint(v){fold=false;D.tab=v;render()}","hint(v){fold=false;if(wb3())return A.bench(v!='pos');D.tab=v;render()},bench(v){const on=typeof v=='boolean'?v:!W3.bon;if(on&&W3.view)W3.setView(0);fold=false;D.thr=0;D.tab=on?'bench':'pos';W3.setBench(on);hud();render();if(on&&!S.bt){S.bt=1;toast('用手拿食材：生肉拖到煎台，薯條拖到炸籃，麵包和配料拖到砧板。點一下也可以。')}},classic(){S.classic=S.classic?0:1;close();toast(S.classic?'改用按鈕做餐，明天開店生效。':'改用料理台做餐，開店時生效。');save()}")
+r("hint(v){fold=false;D.tab=v;render()}","hint(v){fold=false;if(wb3())return A.bench(v!='pos');D.tab=v;render()},bench(v){const on=typeof v=='boolean'?v:!W3.bon;if(on&&W3.view)W3.setView(0);fold=false;D.thr=0;D.tab=on?'bench':'pos';W3.setBench(on);hud();render();if(on&&!S.bt){S.bt=1;toast('把食材拖到煎台、炸籃或砧板，點一下也行。')}},classic(){S.classic=S.classic?0:1;close();toast(S.classic?'改用按鈕做餐，明天開店生效。':'改用料理台做餐，開店時生效。');save()}")
 r("wtab(v){if(mob()&&fold)A.fold();","wtab(v){if(wb3())return A.bench(v=='bench');if(mob()&&fold)A.fold();")
 r("topos(){if(fold)A.fold();D.tab='pos';","topos(){if(fold)A.fold();if(use3&&W3.bon)return A.bench(false);D.tab='pos';")
 r("${W3?btn('view'","${use3?btn('classic','',S.classic?'用料理台做餐':'用按鈕做餐'):''}${W3?btn('view'")
@@ -306,6 +306,8 @@ z("width:min(460px,calc(100vw - 28px));pointer-events:none;z-index:9}","align-it
 z("d.textContent=t;$('#toast').append(d);","d.textContent=t;const Q=$('#toast');for(const e of[...Q.children])if(e.textContent==t)e.remove();const st=$('#stage'),r=st&&!st.hidden&&mode!='title'?st.getBoundingClientRect():null;if(r&&r.height&&r.bottom>80&&r.bottom<=innerHeight+2){Q.style.left=r.left+r.width/2+'px';Q.style.maxWidth=r.width-12+'px';Q.style.bottom=innerHeight-r.bottom+(mode=='hub'?64:3)+'px'}else Q.style.left=Q.style.bottom=Q.style.maxWidth='';Q.append(d);")
 z("setTimeout(()=>d.remove(),3200)","setTimeout(()=>d.remove(),1500+t.length*60)")
 assert "snd([" not in s and "S.mute" not in s, [m.group(0) for m in re.finditer(r".{30}(snd\(\[|S\.mute).{30}",s)]
+from xmas import apply
+s=apply(s)
 t='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
 assert s.count(t)==1
 open('../index.html','w').write(s.replace(t,'lib/three.min.js'))
