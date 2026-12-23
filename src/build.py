@@ -316,6 +316,8 @@ import replies
 s=replies.apply(s)
 import regs
 s=regs.apply(s)
+import lab
+s=lab.apply(s)
 t='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
 assert s.count(t)==1
 open('../index.html','w').write(s.replace(t,'lib/three.min.js'))
