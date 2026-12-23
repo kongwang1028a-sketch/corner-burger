@@ -13,6 +13,7 @@
 - `src/xmas.py`：聖誕造型（換裝、佈置、限定餐點），建置時套上去
 - `src/cards_data.js`、`src/mech.js`、`src/cards_ui.js`、`src/cards.py`：原創聯名卡《星燼機兵》的 50 張卡片資料、機體繪製、發卡與圖鑑
 - `src/replies.js`、`src/replies.py`：店家回覆評論的句子，依評論主題分類
+- `src/cshop.js`、`src/cshop.py`：星塵卡牌店（買賣、殺價、信賴度、歷史價格）
 - `src/build.py`：把上面的檔案組成 `index.html`
 - `lib/three.min.js`：three.js r160（MIT 授權）
 

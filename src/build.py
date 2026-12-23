@@ -310,6 +310,8 @@ from xmas import apply
 s=apply(s)
 import cards
 s=cards.apply(s)
+import cshop
+s=cshop.apply(s)
 import replies
 s=replies.apply(s)
 t='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
