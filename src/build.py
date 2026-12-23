@@ -310,6 +310,8 @@ from xmas import apply
 s=apply(s)
 import cards
 s=cards.apply(s)
+import replies
+s=replies.apply(s)
 t='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
 assert s.count(t)==1
 open('../index.html','w').write(s.replace(t,'lib/three.min.js'))
