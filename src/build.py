@@ -320,6 +320,8 @@ import lab
 s=lab.apply(s)
 import fixes
 s=fixes.apply(s)
+import pets
+s=pets.apply(s)
 t='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js'
 assert s.count(t)==1
 open('../index.html','w').write(s.replace(t,'lib/three.min.js'))
