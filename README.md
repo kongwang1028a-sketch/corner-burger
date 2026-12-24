@@ -4,6 +4,8 @@
 
 線上玩：https://kongwang1028a-sketch.github.io/corner-burger/
 
+開發版（試新功能，存檔和正式版分開）：https://kongwang1028a-sketch.github.io/corner-burger/dev/
+
 ## 檔案
 
 - `index.html`：遊戲本體（由 `src` 產生，請不要直接改）
@@ -20,3 +22,4 @@
 ## 修改後重新產生
 
     python3 src/build.py
+    python3 src/build_dev.py   # 開發版
