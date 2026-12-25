@@ -9,7 +9,7 @@ def apply(s):
     s=s.replace("'corner-burger-","'corner-burger-dev-")
     s=s.replace("<title>街角速食店</title>","<title>街角速食店 開發版</title>")
     z("em{font-style:normal}\n","em{font-style:normal}\n"+F('dev.css'))
-    js=''.join(F(n+'.js') for n in['core','battle','pet','ride','drive','market','contest','party','staffx','branch','photo'])
+    js=''.join(F(n+'.js') for n in['core','battle','pet','ride','drive','market','contest','party','staffx','branch','photo','roast'])
     # 3D
     z("toss,portrait,fp,K,setView(v)","toss,portrait,petPic,ride,shot,phCam,focusTo(i){auto=false;focus=i;nav.az=0;nav.el=.62;nav.z=1;const b=$('[data-a=focus]');if(b)b.textContent='對準：'+FO[i][0]},fp,K,setView(v)")
     z(" return{cardArt,",F('w3dev.js')+" return{cardArt,") if s.count(" return{cardArt,")==1 else z("\n return{dcLook",F('w3dev.js').join(["\n","\n return{dcLook"]))
@@ -57,6 +57,8 @@ def apply(s):
     z("S.hist.push({d:S.day,","sxSettle();S.hist.push({d:S.day,")
     z("const wage=e=>80+(e.sp+e.cr)*14;","const wage=e=>Math.round((80+(e.sp+e.cr)*14)*(sxBad(e)?.75:1));")
     z("得來速點餐','glow'));","得來速點餐','glow'));D.wk.forEach((w,i)=>{if(w.zz>0)a.push(btn('sxw',i,'叫'+w.e.n+'專心','glow'))});")
+    z("const toast=(t,c='')=>{","const toast=(t,c='')=>{if(mode!='title')setTimeout(()=>roHear(t),0);")
+    z("if($('#toast').firstChild)tPos();","if($('#toast').firstChild)tPos();roPos();")
     # 新的一天
     z("S.day++;const ww=S.war;newDay();","brDay(news);S.day++;const ww=S.war;newDay();if(S.dv?.pt&&FL('party'))news.push('提醒：'+S.dv.pt.n+'的生日會在今天下午一點。');")
     z(" cmDay();qNew();"," cmDay();qNew();petDay();")
@@ -67,7 +69,7 @@ def apply(s):
     z("${btn('cshop','','去卡牌店買賣','teal')}","${btn('cshop','','去卡牌店買賣','teal')}${FL('battle')?btn('bth','','卡牌對戰','teal'):''}")
     # 操作
     z("let last=performance.now(),rt=0;",js+F('acts.js')+"let last=performance.now(),rt=0;")
-    z("window.__game={","window.__dev={DVGO,get mk(){return mk_},get rd(){return rd},get bt(){return btS},get ct(){return ct},get ph(){return ph},get g(){return dvG},cStat,CARDS,FL};window.__game={")
+    z("window.__game={","window.__dev={AUT,RO,auTick,auSet,roSet,DVGO,get mk(){return mk_},get rd(){return rd},get bt(){return btS},get ct(){return ct},get ph(){return ph},get g(){return dvG},cStat,CARDS,FL};window.__game={")
     z("""<div class="tt"><h1>街角速食店</h1>""","""<div class="tt"><h1>街角速食店<br><span style="font-size:.5em;background:var(--ink);color:var(--mus);border-radius:8px;padding:2px 12px">開發版</span></h1>""")
-    z("""<div class="row" style="margin:18px 0 8px">${o?.day""","""<div class="row" style="margin:18px 0 0">${btn('dvp','','打開測試面板，挑功能體驗','pri big')}</div><div class="row" style="margin:10px 0 8px">${o?.day""")
+    z("""<div class="row" style="margin:18px 0 8px">${o?.day""","""<div class="row" style="margin:18px 0 0">${btn('dvp','','打開測試面板，挑功能體驗','pri big')}${btn('aut','','看遊戲自己玩＋吐槽','teal big')}</div><div class="row" style="margin:10px 0 8px">${o?.day""")
     return s
