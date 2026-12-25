@@ -11,7 +11,8 @@ MORE="""const TXM={
  sold:['專程來吃，結果賣完了，有點可惜。','排到我剛好賣完了，差一點點。'],
  left:['等不到人點餐，肚子更餓了。','站了好久，到離開都沒人招呼我。']};
 for(const k in TXM)TXT[k].push(...TXM[k]);
-const freshTx=l=>{const u=S.rvw.slice(0,14).map(r=>r.t),n=l.filter(t=>!u.includes(t));return pick(n.length?n:l)};
+const freshTx=l=>{const u=S.rvw.slice(0,14).map(r=>r.t),n=l.filter(t=>!u.includes(t));return n.length?n:l};
+const fixRv=()=>{for(const r of S.rvw||[])if([...String(r.t??'')].length<2)r.t=pick(freshTx(TXT[r.s>=4?'good':r.s==3?'ok':r.s==2?'wait':'left']))};
 const dirtTx=()=>{const w=[];if(D){if(D.tables.some(t=>t.st=='dirty'))w.push('桌子');if(D.spill.length)w.push('地板');if(D.trash>=4)w.push('垃圾桶')}const l=TXT.clean.filter(t=>!w.length||w.some(x=>t.startsWith(x)));return freshTx(l)};
 """
 def apply(s):
@@ -19,6 +20,7 @@ def apply(s):
         nonlocal s
         c=s.count(a);assert c==n,(a[:90],c);s=s.replace(a,k)
     # 營業中升級：新餐點隔天早上才開賣，避免客人點了卻沒有材料和機器
+    z("mySync();S.cp??=10;","mySync();fixRv();S.cp??=10;")
     z("const active=()=>Object.keys(MENU).filter(k=>has(k)&&S.act[k]);","const active=()=>Object.keys(MENU).filter(k=>has(k)&&S.act[k]&&!(mode=='open'&&D?.mn&&!D.mn.includes(k)));")
     z(" D.rgs=rgPlan();"," D.mn=active();D.rgs=rgPlan();")
     z("toast('升到 '+S.lv+' 級！','good')}","toast('升到 '+S.lv+' 級！'+(mode=='open'&&Object.values(MENU).some(m=>m.lv==S.lv)?'新餐點明天早上開賣。':''),'good')}")
