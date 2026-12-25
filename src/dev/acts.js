@@ -6,7 +6,7 @@ Object.assign(A,{dvp(){dvPanel()},dvo(k){dvO=dvO==k?'':k;const t=dlg.scrollTop;d
  mkg(){if(S.ph!='pm')return toast('夜市晚上才有，打烊後再來。');if(!useAP())return;dvMk()},mks(){if(!mk_)return;mk_.go=1;$('#mk0')?.remove();sf.bell()},mka(k){mkAdd(k)},mkl(i){mkLift(+i)},mkx(k){mkSea(k)},mkv(i){mkGive(+i)},mkz(){if(mk_){mk_.bag=[];mk_.sea='';mkDraw()}},
  ctg(){if(S.cash<300)return;if(!useAP())return;S.cash-=300;dvCt()},ctb(){ctBuild()},cta(k){if(ct?.st==1&&ct.r.length<7){ct.r.push(k);sfx('pick');ctBuild()}},ctr(i){if(ct?.st==1){ct.r.splice(+i,1);ctBuild()}},ctf(){if(ct?.r.length&&ct.st==1)ctFire()},cth(){ctHit()},
  ptd(){if(!dvS().pt){dvPtMake();save()}dvPtDlg()},ptt(k){dvS().pt.t=k;save();dvPtDlg()},ptz(){dvS().pt=null;close();hub2();save()},ptgo(){dvOpenNow()},pcg(){dvG?.go?.()},pcb(i){dvG?.blow?.(+i)},
- sxp(i){sxPick(i)},sxl(v){sxLearn(v)},sxt(i){sxTalk(i)},sxa(v){sxAns(v)},
+ sxp(i){sxPick(i)},sxl(v){sxLearn(v)},sxt(i){sxTalk(i)},sxa(v){sxAns(v)},sxw(i){sxWake(+i)},
  brn(k){brNew(k)},brm(k){brMgr(k)},brs(v){const[k,m]=v.split(':'),l=dvS().br,b=l.find(b=>b.k==k);if(!b)return;for(const x of l)if(m&&x.m==m)x.m=null;b.m=m||null;close();hub2();save()},brp(v){const[k,i]=v.split(':');dvS().br.find(b=>b.k==k).pr=+i;hub2();save()},brf(v){const[k,i]=v.split(':');dvS().br.find(b=>b.k==k).f=i;hub2();save()},brv(k){brEv(k)},bra(v){brAns(v)},brw(k){brWalk(k)},bru(k){const b=dvS().br.find(b=>b.k==k),c=b.l*3000;if(b.l>4||S.cash<c)return;S.cash-=c;b.l++;sf.up();toast(brX(b).n+'擴建到 '+b.l+' 級。','good');hub2();save()},brq(i){dvG?.hit?.(+i)},
  phg(){dvPh()},phs(v){phSet(v)},phw(s){phWhere(s)},phk(){phShot()},phe(){phExit()},phd(){phSave()},pha(){phAlbum()}});
 // 派對直接開店：食材夠就開，測試版順便把食材補滿
