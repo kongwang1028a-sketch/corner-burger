@@ -1,3 +1,7 @@
+/* 寵物與員工個性的共用小工具（開發版會改寫這兩個） */
+let FL=()=>true,brAway=()=>false;
+// 進行中的小遊戲：每一格畫面呼叫 tick，對話框關掉就停
+let dvG=null;const dvStop=()=>{dvG=null};
 /* ========= 店寵物 ========= */
 const PTK={cat:{n:'橘貓',s:'抓蟲高手',d:'看到蟑螂會衝過去抓。',c:0,nm:['麻糬','阿橘','布丁'],card:100,say:['喵～','呼嚕嚕','（打滾）']},dog:{n:'柴犬',s:'迎賓店長',d:'陪排隊的客人，耐心掉得比較慢。',c:300,nm:['吐司','小柴','豆皮'],card:103,say:['汪！','（搖尾巴）','（討摸）']},rab:{n:'垂耳兔',s:'療癒擔當',d:'客人心情變好，評論加分。',c:500,nm:['湯圓','棉花','雪球'],card:106,say:['（動鼻子）','（跳跳）','（洗臉）']},bird:{n:'鸚鵡',s:'叫賣達人',d:'會在門口喊「好吃喔」，多招一些客人。',c:800,nm:['芒果','阿寶','彩虹'],card:124,say:['好吃喔！','歡迎光臨！','老闆好帥！']}};
 const PTH=[0,8,22,42,68,100],PTC=['#c8281f','#2f6fd0','#2f7d32','#ffc42b','#ee6a88','#7b4b94'];
@@ -10,7 +14,7 @@ function pgPet(){const p=petO();if(!p)return`<h2>店寵物</h2><p class="sm">領
  <div class="hg"><div class="it"><h3>餵食</h3><span class="sm">飽足加 45</span>${btn('ptc','feed','餵一餐 $20','teal',S.cash<20||p.f>95)}</div><div class="it"><h3>摸摸</h3><span class="sm">一天三次，今天 ${p.d.pat||0} 次</span>${btn('ptc','pat','摸摸頭','teal',(p.d.pat||0)>2)}</div><div class="it"><h3>玩球</h3><span class="sm">心情加很多，一天一次</span>${btn('ptc','play','丟球給牠','teal',!!p.d.play)}</div><div class="it"><h3>洗澡</h3><span class="sm">太髒會影響店裡整潔</span>${btn('ptc','bath','幫牠洗澡','teal',p.w>90)}</div></div>
  <h3 style="margin-top:12px">領巾顏色</h3><div class="row">${PTC.map(c=>`<button data-a="ptx" data-v="${c}" class="ptd ${p.c==c?'on':''}" style="background:${c}" aria-label="領巾顏色 ${PTC.indexOf(c)+1}"></button>`).join('')}</div>`}
 const petUp=(n)=>{const p=petO(),o=petL();p.h=cl(p.h+n,0,120);if(petL()>o){toast(p.n+'更喜歡你了！','good');sf.up()}};
-function petAdopt(){const x=PTK[ptPick],n=($('#ptn')?.value||x.nm[0]).replace(/[<>&"]/g,'').trim().slice(0,6)||x.nm[0];if(S.cash<x.c||S.lv<2)return;S.cash-=x.c;dvS().pet={k:ptPick,n,h:0,f:80,m:80,w:90,c:PTC[0],d:{}};sf.up();toast(n+'住進店裡了！','good');hub2();save()}
+function petAdopt(){const x=PTK[ptPick],n=($('#ptn')?.value||x.nm[0]).replace(/[<>&"]/g,'').trim().slice(0,6)||x.nm[0];if(S.cash<x.c||S.lv<2)return;S.cash-=x.c;(S.dv??={}).pet={k:ptPick,n,h:0,f:80,m:80,w:90,c:PTC[0],d:{}};sf.up();toast(n+'住進店裡了！','good');hub2();save()}
 function petCare(k){const p=petO();if(!p)return;if(k=='feed'){if(S.cash<20||p.f>95)return;S.cash-=20;p.f=cl(p.f+45,0,100);petUp(2);toast(p.n+'吃得很開心。','good');sfx('pick')}if(k=='pat'){if((p.d.pat||0)>2)return;p.d.pat=(p.d.pat||0)+1;p.m=cl(p.m+10,0,100);petUp(1.5);toast(p.n+'：'+pick(PTK[p.k].say));sf.ok()}if(k=='bath'){p.w=100;p.m=cl(p.m-6,0,100);petUp(1);sfx('splash');toast(p.n+'洗得香噴噴，就是有點不高興。')}if(k=='play'){if(p.d.play)return;return petPlay()}hub2();save()}
 // 玩球：球飛到圈圈裡時接住
 function petPlay(){const p=petO();let g={t:0,n:0,ok:0,v:1.05,w:.35,c:0};open(`<h2>陪${esc(p.n)}玩球</h2><p class="sm">球滾進亮圈的時候按一下，一共五球。</p><div class="ptb"><img src="${petPic(p.k,p.c)}" alt=""><div class="ptt"><u id="ptz"></u><i id="ptl"></i></div><p id="ptm">準備…</p></div><div class="row"><button data-a="pth" data-v="" class="pri" style="flex:1;min-height:60px">接球！</button></div>`,true);

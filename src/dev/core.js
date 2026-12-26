@@ -11,10 +11,8 @@ const DVL=[
  ['branch','開分店','在別的地方開第二家、第三家店。',['選地點開分店','設定定價和主打餐點、派店長','按「巡店」找出三個問題','睡一晚，看早報的分店收入'],7],
  ['photo','拍照模式','幫店裡或街上拍照留念。',['換濾鏡、相框、姿勢','轉動鏡頭找角度','按快門，存下照片','看相簿'],1]];
 const DVK='corner-burger-dev-panel';let DVF={f:{},r:{},n:{}};try{Object.assign(DVF,JSON.parse(localStorage.getItem(DVK)||'{}'))}catch{}
-const dvSv=()=>{try{localStorage.setItem(DVK,JSON.stringify(DVF))}catch{}},FL=k=>DVF.f[k]!==0;
+const dvSv=()=>{try{localStorage.setItem(DVK,JSON.stringify(DVF))}catch{}};FL=k=>DVF.f[k]!==0;
 const dvS=()=>{const v=S.dv??={};v.bt??={};v.rd??={best:0};v.mk??={best:0,lv:1};v.ct??={n:0,w:0};v.br??=[];return v};
-// 進行中的小遊戲：每一格畫面呼叫 tick，對話框關掉就停
-let dvG=null;const dvStop=()=>{dvG=null};
 const dvBtn=(a,v,t,c,d)=>btn(a,v,t,c,d);
 let dvO='';
 function dvPanel(){dvStop();const n=DVL.filter(d=>DVF.r[d[0]]).length;open(`<div class="dvp"><h2>開發版測試面板</h2><p class="sm">這裡的存檔和正式版分開，怎麼玩都不會影響原本的進度。已標記 ${n}／${DVL.length} 項。</p>

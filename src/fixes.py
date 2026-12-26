@@ -20,6 +20,15 @@ def apply(s):
         nonlocal s
         c=s.count(a);assert c==n,(a[:90],c);s=s.replace(a,k)
     # 營業中升級：新餐點隔天早上才開賣，避免客人點了卻沒有材料和機器
+    # 自己組漢堡：熟料和配料先替這張單留著；離開料理台一陣子就讓廚師接手
+    z("!((D.bld.length||D.bb)&&target()?.i==i)","i!=mine")
+    z("S.rdy.bun>0&&Object.keys(c).every(k=>SAUCE[k]||(COOK[k]?D.hold[k].length:S.rdy[k])>=c[k])","S.rdy.bun>(mine?1:0)&&Object.keys(c).every(k=>SAUCE[k]||(COOK[k]?D.hold[k].length:S.rdy[k])-(kp[k]||0)>=c[k])")
+    z("  for(const t of D.tk)for(const i of t.it)if(!i.d&&MENU[i.k].k=='b'&&i!=mine","  const mine=myB(),kp=myKeep(mine);for(const t of D.tk)for(const i of t.it)if(!i.d&&MENU[i.k].k=='b'&&i!=mine")
+    z("function ai(w){","""// 玩家正在組的那個漢堡：先看料對得上哪張單，沒動靜太久就當作放棄
+function myB(){const n=D.bld.length+(D.bb?1:0),at=wb3()?W3.bon:!mob()||D.tab!='pos';if(n!=D.bn0||at&&!D.bas){D.bn0=n;D.bat=D.t}D.bas=at;if(!n||D.t-(D.bat||0)>(at?60:10))return null;
+ const L=D.bld.map(b=>b.k),fit=r=>{const l=[...r];return L.every(k=>{const i=l.indexOf(k);return i>=0&&l.splice(i,1)})},T0=target();if(!T0||fit(MENU[T0.i.k].r))return T0?.i||null;for(const t of D.tk)for(const i of t.it)if(!i.d&&MENU[i.k].k=='b'&&fit(MENU[i.k].r))return i;return T0.i}
+function myKeep(i){const o={};if(i){for(const k of MENU[i.k].r)o[k]=(o[k]||0)+1;for(const b of D.bld)if(o[b.k])o[b.k]--}return o}
+function ai(w){""")
     z("mySync();S.cp??=10;","mySync();fixRv();S.cp??=10;")
     z("const active=()=>Object.keys(MENU).filter(k=>has(k)&&S.act[k]);","const active=()=>Object.keys(MENU).filter(k=>has(k)&&S.act[k]&&!(mode=='open'&&D?.mn&&!D.mn.includes(k)));")
     z(" D.rgs=rgPlan();"," D.mn=active();D.rgs=rgPlan();")
