@@ -9,7 +9,8 @@ const DVL=[
  ['party','生日派對','替小朋友包場辦生日會。',['在「活動」接下預約、挑主題','開店後下午一點，壽星和朋友會進來','把派對套餐做好送過去','吹蠟燭：把火全部點熄'],3],
  ['staffx','員工技能與個性','每位員工有個性，升級能學技能。',['在「員工」看個性和經驗值','跟員工聊聊，選一個回應','升級後從兩個技能挑一個','雇一位紅色標籤（負面個性）的人，看他上班出狀況','跟他選「好好談」的選項 4 次，改掉壞習慣'],3],
  ['branch','開分店','在別的地方開第二家、第三家店。',['選地點開分店','設定定價和主打餐點、派店長','按「巡店」找出三個問題','睡一晚，看早報的分店收入'],7],
- ['photo','拍照模式','幫店裡或街上拍照留念。',['換濾鏡、相框、姿勢','轉動鏡頭找角度','按快門，存下照片','看相簿'],1]];
+ ['photo','拍照模式','幫店裡或街上拍照留念。',['換濾鏡、相框、姿勢','轉動鏡頭找角度','按快門，存下照片','看相簿'],1],
+ ['goal','挑戰與難度','員工會累、三種難度、12 個挑戰關卡和金鏟子評鑑。',['開店後看員工頭上的體力條，按「讓他休息」','自己做漢堡，看有沒有多拿小費','在「挑戰」分頁玩一關，結束後確認原本的店沒變','把難度換成悠閒和大排長龍各玩一天'],2]];
 const DVK='corner-burger-dev-panel';let DVF={f:{},r:{},n:{}};try{Object.assign(DVF,JSON.parse(localStorage.getItem(DVK)||'{}'))}catch{}
 const dvSv=()=>{try{localStorage.setItem(DVK,JSON.stringify(DVF))}catch{}};FL=k=>DVF.f[k]!==0;
 const dvS=()=>{const v=S.dv??={};v.bt??={};v.rd??={best:0};v.mk??={best:0,lv:1};v.ct??={n:0,w:0};v.br??=[];return v};
@@ -37,7 +38,8 @@ const DVGO={
  party(){dvReady(3,{ph:'am'});if(upg('table')<1)S.up.table=1;if(!dvS().pt)dvPtMake();dvPtDlg()},
  staffx(){dvReady(Math.max(4,SLOTS.findIndex(n=>n>=5)),{tab:'staff',ph:'am'});if(!S.staff.length){for(const r of['cook','floor']){const e=cand(1);e.role=r;S.staff.push(e)}}for(const e of S.staff){sxI(e);if(e.xl<2&&!e.sks.length){e.xe=SXT[1];sxUp(e)}}if(!S.staff.some(sxBad)){const e=cand(1);sxI(e);e.tr='phone';e.rf=0;e.role='clean';S.staff.push(e)}while(S.cand.length<3)S.cand.push(cand());S.cand.forEach((e,i)=>{sxI(e);if(i<2&&!sxBad(e)){e.tr=SXN.filter(k=>!S.cand.some(c=>c.tr==k)&&k!='phone')[ri(0,3)];e.rf=0}});hub2();save()},
  branch(){dvReady(7,{tab:'br',cash:20000})},
- photo(){dvReady(1);dvPh()}};
+ photo(){dvReady(1);dvPh()},
+ goal(){dvReady(10,{tab:'goal',ph:'am'});S.df??='norm';hub2();save()}};
 const DVT={cash(){S.cash+=10000},lv(){if(S.lv<10){S.lv++;S.xp=Math.max(S.xp,XP[S.lv-1])}},max(){S.lv=10;S.xp=Math.max(S.xp,XP[9])},ap(){S.ap=9},stock(){dvStock()},cards(){dvCards(20)},day(){if(S.ph=='am')S.ph='pm';sleep();return 1},talk(){for(const e of S.staff)e.tk=0},night(){S.ph='pm';tab='rev';hub()}};
 function dvTool(k){if(!S||mode!='hub')dvReady(1);const r=DVT[k]();if(!r){hub2();save();dvPanel()}toast({cash:'現金加了 $10,000。',lv:'現在 '+S.lv+' 級。',max:'已經 10 級。',ap:'體力補滿了。',stock:'食材補滿了。',cards:'拿到 20 張卡。',talk:'每位員工今天都可以再聊一次。',day:'隔天了。',night:'現在是晚上。'}[k],'good')}
 function dvCopy(){const t='【街角速食店 開發版測試結果】\n'+DVL.map(([k,n],i)=>`${i+1}. ${n}：${DVF.r[k]=='ok'?'沒問題':DVF.r[k]=='ng'?'有問題'+(DVF.n[k]?'，'+DVF.n[k]:''):'還沒測'}`).join('\n');const f=()=>{open(`<h2>測試結果</h2><p class="sm">長按全選，複製後貼給我。</p><textarea rows="12" readonly>${esc(t)}</textarea>${endRow(btn('dvp','','回測試面板','pri'))}`);$('#dlg textarea')?.select()};try{navigator.clipboard.writeText(t).then(()=>toast('複製好了，直接貼給我就行。','good'),f)}catch{f()}}

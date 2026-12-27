@@ -1,6 +1,8 @@
 /* ========= 吐槽播報與自動試玩 ========= */
 // 一男一女搭檔。A 女 B 男，用 / 分句；{n} 會換成名字
 const ROL=[
+[/^(.+?)累壞了/,['A{n}累倒了！/B他有說什麼嗎？/A他說，老闆，換你了。','B{n}去休息了。/A誰批准的？/B他的腳。']],
+[/^(.+?)休息夠了/,['A{n}回來了，精神很好！/B他剛剛在幹嘛？/A跟牆壁聊天。']],
 [/^(.+?)又在滑手機/,['A{n}又在滑手機了！/B這關真的很難嘛。/A他的工作是上班！/B喔，那關更難。','A手機，放下！/B他說再一分鐘。/A他昨天也這樣說。','A{n}在幹嘛？/B看起來很認真。/A認真什麼？/B……認真破關。','B欸，{n}的手機幾趴？/A關你什麼事？/B快沒電的話，我們就有救了。']],
 [/^(.+?)偷吃了一份(.+?)。/,['A{n}，嘴巴張開。/B他說他沒吃。/A那你在嚼什麼？','A{m}又少了一份。/B有老鼠嗎？/A有，會打卡上班的那種。','B{n}說他在幫客人試毒。/A試幾份了？/B他說樣本數還不夠。','A連{m}都要偷吃？/B沒煮過的耶。/A……好，我有點尊敬他了。']],
 [/^(.+?)遲到了 (\d+) 分鐘/,['A{n}到了！遲到{m}分鐘。/B他有說原因嗎？/A他說，早安。','B{n}進來了，用跑的。/A從哪裡開始跑？/B門口。']],
@@ -55,6 +57,6 @@ function auTick(){if(!AUT.on||document.hidden)return;if(mode=='title'){auSet(0);
   if(st==1)auP('staff');const bad=FL('staffx')?S.staff.filter(e=>sxBad(e)&&e.tk!=S.day)[0]:0;if(st>=3&&st<9&&bad){sxTalk(bad.id);if(AUT.tk==bad.id+S.day)AUT.st=9;AUT.tk=bad.id+S.day;return}if(st<9&&bad)return;if(st<9)AUT.st=9;
   const o=AUT.st-10;AUT.st=Math.max(AUT.st,10);if(o==0)auP('prep');if(o==2)A.buyall();if(o==4)A.prepall();if(o==5&&S.cbon&&SER.reduce((t,x)=>t+S[x.k],0)<20&&S.cash>1500)A.cbuy(10);if(o>=7)A.openshop();return}
  if(mode!='open'||!D||D.pause)return;
- const T=[...document.querySelectorAll('#tasks button:not([disabled])')],w=T.find(b=>b.dataset.a=='sxw');AUT.sw=w?(AUT.sw||0)+1:0;const b=(AUT.sw>5&&w)||T.find(b=>['gripe','job','rst'].includes(b.dataset.a))||(st%25==24&&T.find(b=>b.dataset.a=='rgk'));if(b)return b.click();
+ const T=[...document.querySelectorAll('#tasks button:not([disabled])')],w=T.find(b=>b.dataset.a=='sxw');AUT.sw=w?(AUT.sw||0)+1:0;const b=(AUT.sw>5&&w)||T.find(b=>['gripe','job','rst'].includes(b.dataset.a)||b.dataset.a=='gvr'&&b.classList.contains('glow'))||(st%25==24&&T.find(b=>b.dataset.a=='rgk'));if(b)return b.click();
  if(D.pos.pay)return A.chg(D.pos.pay.g-D.pos.pay.d);const c=D.cust.find(c=>c.st=='q');if(c&&c.x==400&&D.tk.length<9&&D.cust.filter(c=>c.st=='q').length>1&&c.o.every(canMake)&&!D.pos.e.length){render();if(D.posId==c.id){c.o.forEach(k=>A.key(k));A.ok()}}}
 Object.assign(A,{aut(){auSet(!AUT.on)},rot(){roSet(!RO.on);if(dlg.open&&$('.dvp'))dvPanel()},rotry(){RO.on=1;roStop();auChip();roSay(['A試音，試音。聽得到嗎？/B聽得到。/A我是問觀眾啦。'],'try')}});
