@@ -322,6 +322,8 @@ import fixes
 s=fixes.apply(s)
 import pets
 s=pets.apply(s)
+import ai
+s=ai.apply(s)
 import crew
 s=crew.apply(s)
 import goal
