@@ -90,4 +90,31 @@ def apply(s):
     z("window.__game={","window.__dev={GVS,gvStart,gvEnd,gvV,AUT,RO,auTick,auSet,roSet,DVGO,get mk(){return mk_},get rd(){return rd},get bt(){return btS},get ct(){return ct},get ph(){return ph},get hn(){return hn},hnPj,fmGrow,fmGot,get g(){return dvG},cStat,CARDS,FL};window.__game={")
     z("""<div class="tt"><h1>街角速食店</h1>""","""<div class="tt"><h1>街角速食店<br><span style="font-size:.5em;background:var(--ink);color:var(--mus);border-radius:8px;padding:2px 12px">開發版</span></h1>""")
     z("""<div class="row" style="margin:18px 0 8px">${o?.day""","""<div class="row" style="margin:18px 0 0">${btn('dvp','','打開測試面板，挑功能體驗','pri big')}${btn('aut','','看遊戲自己玩＋吐槽','teal big')}</div><div class="row" style="margin:10px 0 8px">${o?.day""")
+    # 貼圖食材與畫質開關
+    z("\nconst W3=(","\n"+F('food_data.js')+"\nconst W3=(")
+    z(" const topB=(b,y,x=0,z=0)=>{",F('food3d.js')+" const topB=(b,y,x=0,z=0)=>{if(fdOk){fdP(b,'bunT','#fff',x,y,z);return b}")
+    z("geo(){let n=0;for(const q of this.p)n+=","geo(){const p0=this.p.filter(q=>!q[0].fd);let n=0;for(const q of p0)n+=")
+    z("let o=0;for(const[g,c,m]of this.p){nm.getNormalMatrix","let o=0;for(const[g,c,m]of p0){nm.getNormalMatrix")
+    z("m.castShadow=m.receiveShadow=sh&&mat==LM;return m}}","m.castShadow=m.receiveShadow=sh&&mat==LM;return this.p.some(q=>q[0].fd)?fdAdd(this,m):m}}")
+    z("my=y+h/2;if(ING[l]?.fm)fmLay(l,b,0,y,0);else if(","my=y+h/2;b.st=top||i<ls.length?1:2;if(fdOk&&fdL(l,b,0,y,0,i));else if(ING[l]?.fm)fmLay(l,b,0,y,0);else if(")
+    z("  if(top){b.a('dome','#e39a3f',0,y,0,.54,.4,.54);","  if(top&&fdOk)fdP(b,'bunT','#fff',0,y,0);else if(top){b.a('dome','#e39a3f',0,y,0,.54,.4,.54);")
+    z("b.h=y;return b}\n const hashB","b.st=0;b.h=y;return b}\n const hashB")
+    z("function layB(l,b,y,i=0,x=0,z=0){","function layB(l,b,y,i=0,x=0,z=0){if(fdOk&&fdL(l,b,x,y,z,i))return b;")
+    z("function rawB(k,b,x=0,y=0,z=0,s=1,i=0){","function rawB(k,b,x=0,y=0,z=0,s=1,i=0){if(fdOk&&fdR(k,b,x,y,z,s,i))return b;")
+    z("const foodB=(k,x,z,b)=>{","const foodB=(k,x,z,b)=>{if(fdOk&&fdF(k,x,z,b))return b;")
+    z("function patty(s){","function patty(s){if(fdOk)return fdPatty(s);")
+    z("q=D.bb||{ox:0,oz:0};let y=0;layB(","q=D.bb||{ox:0,oz:0};let y=0;b.st=top||D.bld.length?1:2;layB(")
+    z("D.bld.forEach((l,i)=>{layB(l.k,b,y,i+1","D.bld.forEach((l,i)=>{b.st=top||i<D.bld.length-1?1:2;layB(l.k,b,y,i+1")
+    z("m.sd.forEach((q,i)=>(D.grill[k].k","m.dn?.(D.grill[k].d);m.sd.forEach((q,i)=>(D.grill[k].k")
+    z("it.m.sd.forEach((m,i)=>s.k=='bacon'","it.m.dn?.(s.d);it.m.sd.forEach((m,i)=>s.k=='bacon'")
+    z("new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;return m});const up=held","new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;if(b.p.some(q=>q[0].fd)){m.fd=fdCook();m.add(fdMesh(b.p.filter(q=>q[0].fd),m.fd))}return m});const up=held")
+    z("bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.material","bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.fd?.dn(q0+bz*2,q0+bz*2);it.m.material")
+    z("petPic,ride,farm,","petPic,gfxSet,ride,farm,")
+    z("function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;","function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;if(q==2&&fdQ=='hi'&&!gfxW){gfxW=1;toast('畫面有點跑不動，可以按「高畫質」切回省效能。')}")
+    z("${btn('skin','',xm?'換回平常造型'","${W3&&use3?btn('gfx','','畫質：'+(gfx=='hi'?'高畫質':'省效能'),gfx=='hi'?'teal':''):''}${btn('skin','',xm?'換回平常造型'")
+    z("\nconst FDD=","\nconst GXK='corner-burger-dev-gfx';let gfx='lo',gfxW=0;try{if(localStorage.getItem(GXK)=='hi')gfx='hi'}catch{}\nconst FDD=")
+    z("/* ========= 準備 / 夜晚 ========= */","""/* ========= 畫質開關 ========= */
+const gfxPut=()=>W3?.gfxSet(gfx).then(()=>{if(!use3||!S&&mode!='title')return;if(mode=='open'){const on=W3.bon;drawShop();if(on)A.bench()}else if(mode=='title')drawStreet();else if(mode=='hub'){dcShow();hub2()}gfxTab()});
+const gfxTab=()=>{let b=$('#gfxb');if(!b){b=document.createElement('button');b.id='gfxb';b.dataset.a='gfx';b.dataset.v='';document.body.append(b)}b.textContent=gfx=='hi'?'高畫質':'省效能';b.className=gfx=='hi'?'on':'';b.setAttribute('aria-label','切換畫質，目前是'+b.textContent);b.hidden=!W3||!use3};
+/* ========= 準備 / 夜晚 ========= */""")
     return s
