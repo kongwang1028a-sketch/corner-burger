@@ -110,12 +110,12 @@ def apply(s):
     z("new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;return m});const up=held","new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;if(b.p.some(q=>q[0].fd)){m.fd=fdCook();m.add(fdMesh(b.p.filter(q=>q[0].fd),m.fd))}return m});const up=held")
     z("bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.material","bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.fd?.dn(q0+bz*2,q0+bz*2);it.m.material")
     z("petPic,ride,farm,","petPic,gfxSet,ride,farm,")
-    z("function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;","function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;if(q==2&&fdQ=='hi'&&!gfxW){gfxW=1;toast('畫面有點跑不動，可以按「高畫質」切回省效能。')}")
-    z("${btn('skin','',xm?'換回平常造型'","${W3&&use3?btn('gfx','','畫質：'+(gfx=='hi'?'高畫質':'省效能'),gfx=='hi'?'teal':''):''}${btn('skin','',xm?'換回平常造型'")
-    z("\nconst FDD=","\nconst GXK='corner-burger-dev-gfx';let gfx='lo',gfxW=0;try{if(localStorage.getItem(GXK)=='hi')gfx='hi'}catch{}\nconst FDD=")
+    z("function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;","function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;if(q==2&&fdQ!='old'&&!gfxW){gfxW=1;toast('畫面有點跑不動，可以按「'+GXN[fdQ]+'」換成比較省的畫質。')}")
+    z("${btn('skin','',xm?'換回平常造型'","${W3&&use3?btn('gfx','','畫質：'+GXN[gfx],gfx=='hi'?'teal':''):''}${btn('skin','',xm?'換回平常造型'")
+    z("\nconst FDD=","\nconst GXK='corner-burger-dev-gfx';const GXN={old:'原版',lo:'省效能',hi:'高畫質'};let gfx='lo',gfxW=0;try{const v=localStorage.getItem(GXK);if(GXN[v])gfx=v}catch{}\nconst FDD=")
     z("/* ========= 準備 / 夜晚 ========= */","""/* ========= 畫質開關 ========= */
 const gfxPut=()=>W3?.gfxSet(gfx).then(()=>{if(!use3||!S&&mode!='title')return;if(mode=='open'){const on=W3.bon;drawShop();if(on)A.bench()}else if(mode=='title')drawStreet();else if(mode=='hub'){dcShow();hub2()}gfxTab()});
-const gfxTab=()=>{let b=$('#gfxb');if(!b){b=document.createElement('button');b.id='gfxb';b.dataset.a='gfx';b.dataset.v='';document.body.append(b)}b.textContent=gfx=='hi'?'高畫質':'省效能';b.className=gfx=='hi'?'on':'';b.setAttribute('aria-label','切換畫質，目前是'+b.textContent);b.hidden=!W3||!use3};
+const gfxTab=()=>{let b=$('#gfxb');if(!b){b=document.createElement('button');b.id='gfxb';b.dataset.a='gfx';b.dataset.v='';document.body.append(b)}b.textContent=GXN[gfx];b.className=gfx=='hi'?'on':'';b.setAttribute('aria-label','切換畫質，目前是'+b.textContent);b.hidden=!W3||!use3};
 /* ========= 準備 / 夜晚 ========= */""")
     # 廚房設備
     z("if((i+j)%2)b.a('box',xm?'#b5281f':'#0d7480',-X0-1.5","if((i+j)%2&&!fdOk)b.a('box',xm?'#b5281f':'#0d7480',-X0-1.5")

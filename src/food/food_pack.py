@@ -2,7 +2,15 @@
 import json,io,base64,numpy as np
 from PIL import Image
 b=lambda x:base64.b64encode(x).decode()
-op=lambda n,m:Image.open(n+'.png').convert(m)
+# 烘焙沒打到的像素（粗糙度會是 0）用最近的有效像素補上
+from scipy import ndimage as nd
+_ix={}
+def fill(pre):
+    if pre not in _ix:
+        bad=np.array(Image.open(pre+'rg.png').convert('L'))<14;bad=nd.binary_dilation(bad,iterations=1);print(pre or 'food','補洞',round(bad.mean()*100,1),'%');_ix[pre]=nd.distance_transform_edt(bad,return_distances=False,return_indices=True)
+    return _ix[pre]
+def op(n,m):
+    j=fill('p_'if n.startswith('p_')else '');return Image.fromarray(np.array(Image.open(n+'.png').convert(m))[j[0],j[1]])
 def mesh(f):
     M={}
     for k,q in json.load(open(f)).items():

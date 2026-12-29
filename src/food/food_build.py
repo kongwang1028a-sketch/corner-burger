@@ -91,13 +91,17 @@ def cheese(h):
     def f(u,v,s):
         x,y=(u-.5)*.9,(v-.5)*.9;r=math.hypot(x,y);d=max(0,r-.46);return(x*(1-d*.5),y*(1-d*.5),.03+s*.014-d*.42-d*d*1.4+(nz((x,y,0),4)*.004 if h else 0))
     return grid(*((110,110)if h else(9,9)),f)
+def leafV(x,y): # 離葉脈多遠（0 在脈上）：主脈由下往上變細，側脈往斜上方長
+    w=.05*cl((.62-y)/1.2)+.007;d=max(0,abs(x+.02*math.sin(y*5))-w)/.05;q=(y-abs(x)*.8+(.045 if x>0 else 0))/.19+.18*math.sin(x*9)+.3*noise.noise(Vector((x*5,y*5,3)));e=abs(q%1-.5);k=(.5-e)*.19;return d,max(0,k-.011*cl(1.25-abs(x)*1.9))/.035
 def lettuce(h):
     def f(r,z,a,t):
-        e=max(0,(r-.33)/.27);w=math.sin(a*9)*.55+math.sin(a*16+2)*.45+(math.sin(a*37+1)*.28+math.sin(a*61)*.12 if h else 0);k=1+w*.035*e+math.sin(a*5+1)*.02*e;q=(math.cos(a)*r*k,math.sin(a)*r*k)
-        return(q[0],q[1],.035+z+e*e*w*.055-e*.03+((nz((q[0],q[1],0),10)*.014+.008*abs(math.sin(a*7+r*4)))if h else 0))
-    n=100 if h else 7;P=[(max(.0005,.6*i/n),.004)for i in range(n+1)]+[(max(.0005,.6*(1-i/n)),-.004)for i in range(n+1)];return lathe(P,480 if h else 60,f)
+        e=ss(.3,.6,r);w=math.sin(a*8)*.6+math.sin(a*13+2)*.6+(math.sin(a*29+1)*.2+math.sin(a*47)*.1 if h else 0);k=1+math.sin(a*8+1.2)*.05*e+math.sin(a*13+3.1)*.05*e+(math.sin(a*31)*.018*e if h else 0)+math.sin(a*3+1)*.025*e-.1*e*max(0,math.cos((a+PI/2)))**24;x,y=math.cos(a)*r*k,math.sin(a)*r*k*1.02
+        b=0
+        if h:d,q=leafV(x,y);b=.016*min(ss(0,1,d),ss(0,1,q))+.006*nz((x,y,0),14)-.004
+        return(x,y,.036+z+e*w*.088-e*.012+b+(.03*(nz((x,y,0),4,2))*ss(.1,.35,r)))
+    n=100 if h else 7;P=[(max(.0005,.6*i/n),.004)for i in range(n+1)]+([(max(.0005,.6*(1-i/n)),-.004)for i in range(n+1)]if h else[]);return lathe(P,480 if h else 78,f) # 輕量版只留一層，兩層太薄會互相戳出來
 def cettuce(p,n):
-    r=math.hypot(p[0],p[1]);a=math.atan2(p[1],p[0]);v=min(abs(math.sin(a*3.5+nz(p,4)*.5))*r*3.2,abs(math.sin(a*10.5+r*9+nz(p,7)*.8))*r*2.2+.05);t=ss(.1,.62,r)*.75+nz(p,9)*.25;c=ramp(t,['#eef3c4','#b9dc72','#7fbb38','#4d8f22']);return mix(hx('#e4efb4'),c,ss(.02,.16,v)*.75+.25),None,.36
+    x,y=p[0],p[1];r=math.hypot(x,y);d,q=leafV(x,y);_,v2=vor((x,y,0),11,5);t=.2+ss(.05,.6,r)*.6+nz(p,8)*.22+ss(.0,.08,p[2]-.03)*.15;c=ramp(t,['#a6d05a','#74b834','#4d9a22','#2f7a17']);c=mix(c,hx('#a9d468'),ss(.1,.02,v2)*.35);c=mix(c,hx('#2c7414'),ss(-.0,-.07,p[2]-.03)*.55);c=mix(c,hx('#b9e070'),ss(.05,.12,p[2]-.03)*.5);c=mix(hx('#b4d86c'),c,ss(.0,.5,q)*.6+.4);return mix(hx('#eef5cf'),c,ss(.0,.5,d)),None,.34
 def tomato(h):
     def f(r,z,a,t):
         g=0
@@ -112,7 +116,7 @@ def comato(p,n):
     c=mix(c,hx('#f6b79a'),ss(.05,.02,r)*.8);return mix(c,hx('#b3140d'),ss(.225,.24,r)),None,.2+.1*(1-g)
 def pickle(h):return lathe(rnd(.21,.045,.012,*((70,20)if h else(3,3))),260 if h else 26,lambda r,z,a,t:(math.cos(a)*r*(1+.022*math.sin(a*16)*ss(.1,.2,r)),math.sin(a)*r*(1+.022*math.sin(a*16)*ss(.1,.2,r)),z+(nz(pol(r,z,a),30)*.003 if h else 0)))
 def cickle(p,n):
-    r=math.hypot(p[0],p[1]);a=math.atan2(p[1],p[0]);c=ramp(.5+nz(p,16)*.6,['#93a83c','#b7c763','#d3dc93']);k=ss(.6,.95,math.cos((a*7)))*ss(.055,.075,r)*ss(.15,.12,r);c=mix(c,hx('#f0edb8'),k);return mix(c,hx('#3f5f18'),ss(.178,.202,r)),None,.22
+    r=math.hypot(p[0],p[1]);a=math.atan2(p[1],p[0]);c=ramp(.5+nz(p,16)*.6,['#a4cc5a','#bfdd7c','#d2e99a']);b=abs(math.sin(a*1.5+.4));c=mix(c,hx('#86b440'),ss(.03,.05,r)*ss(.15,.12,r)*.4*ss(.1,.3,b));k=ss(.55,.9,math.cos(a*15))*ss(.07,.085,r)*ss(.135,.115,r)*ss(.15,.35,b);c=mix(c,hx('#fbf8d6'),k);c=mix(c,hx('#79b03a'),ss(.15,.172,r));return mix(c,hx('#1f5a14'),ss(.172,.186,r)),None,.22
 def onion(h):
     L=[]
     for q,(R,w,e)in enumerate(((.3,.034,.02),(.205,.03,-.015),(.118,.027,.01))):
@@ -182,7 +186,9 @@ for i,(n,fn,cf)in enumerate(IT):
         o=mk('H_s',*sesame(),x0);fixn(o);me=o.data;N=len(me.vertices)
         for nm in('c','cr'):me.color_attributes.new(nm,'FLOAT_COLOR','POINT').data.foreach_set('color',[*hx('#f7e6c0'),1]*N)
         me.attributes.new('ro','FLOAT','POINT').data.foreach_set('value',[.45]*N);me.attributes.new('mt','FLOAT','POINT').data.foreach_set('value',[0]*N);HI.append(o)
-    o=mk('L_'+n,*fn(0),x0);fixn(o);me=o.data;me.attributes.new('it','INT','FACE').data.foreach_set('value',[i]*len(me.polygons));
+    o=mk('L_'+n,*fn(0),x0);fixn(o);me=o.data;
+    if n=='lettuce'and sum(p.normal.z for p in me.polygons)<0:me.flip_normals()
+    me.attributes.new('it','INT','FACE').data.foreach_set('value',[i]*len(me.polygons));
     if CUT and n not in NOB:
         import bmesh;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<-.6 and f.calc_center_median().z<.02],context='FACES');bm.to_mesh(me);bm.free()
     (NB if n in NOB else LO).append((i,o)if n in NOB else o);tris[n]=sum(len(p.vertices)-2 for p in me.polygons)
