@@ -11,7 +11,7 @@ def apply(s):
     z("em{font-style:normal}\n","em{font-style:normal}\n"+F('dev.css'))
     js=''.join(F(n+'.js') for n in['core','battle','ride','drive','market','contest','party','branch','photo','farm','roast'])
     # 3D
-    z(" return{cardArt,",F('w3dev.js')+F('w3beast.js')+F('w3farm.js')+" return{cardArt,") if s.count(" return{cardArt,")==1 else z("\n return{dcLook",(F('w3dev.js')+F('w3beast.js')+F('w3farm.js')).join(["\n","\n return{dcLook"]))
+    z(" return{cardArt,",F('w3dev.js')+F('beast3d.js')+F('w3farm.js')+" return{cardArt,") if s.count(" return{cardArt,")==1 else z("\n return{dcLook",(F('w3dev.js')+F('beast3d.js')+F('w3farm.js')).join(["\n","\n return{dcLook"]))
     z("tickFx(dt);rd.render(sc,cam)","tickFx(dt);dvPre(dt);if(!fmOn())rd.render(sc,cam)",2)
     z("g.userData.hat=c.look.hat;hit(g,1,2.3,.9);return g}","g.userData.hat=c.look.hat;if(c.look.hat=='pty')ptHat(g,c.look.htc);if(c.sc)g.scale.setScalar(c.sc);hit(g,1,2.3,.9);return g}")
     z("setBar(g,c.st=='out'||c.st=='eat'?null:","setBar(g,c.st=='out'||c.st=='eat'||c.st=='pt'?null:")
@@ -49,7 +49,7 @@ def apply(s):
     z("const PG={goal:pgGoal,pet:pgPet,","const PG={goal:pgGoal,ev:pgEv,fm:pgFm,br:pgBr,pet:pgPet,")
     # 新的一天
     z("S.day++;const ww=S.war;newDay();","brDay(news);fmGrow(news);S.day++;const ww=S.war;newDay();if(S.dv?.pt&&FL('party'))news.push('提醒：'+S.dv.pt.n+'的生日會在今天下午一點。');")
-    z("petG=(k,col)=>{","petG=(k,col)=>{return pet2(k,col);")
+    z("petG=(k,col)=>{","petG=(k,col)=>{if(fdOk)return pet3(k,col);")
     # 後山農場：新食材、限定餐點、店在背景繼續營業
     z("cocoa:{n:'熱可可粉',c:6}};","cocoa:{n:'熱可可粉',c:6},tomato:{n:'番茄片',c:6,sp:.15,fm:1},egg:{n:'溏心蛋',c:7,sp:.1,fm:1},boar:{n:'山豬肉排',c:24,sp:.1,fm:1}};")
     z("r:['beef','bacon','onion','cheese','teri']}};","r:['beef','bacon','onion','cheese','teri']},\n farmb:{n:'農場番茄蛋堡',p:149,lv:99,fm:1,k:'b',r:['beef','egg','tomato','lettuce','mayo']},boarb:{n:'野味山豬堡',p:189,lv:99,fm:1,k:'b',r:['boar','onion','tomato','teri']}};")
@@ -91,7 +91,7 @@ def apply(s):
     z("""<div class="tt"><h1>街角速食店</h1>""","""<div class="tt"><h1>街角速食店<br><span style="font-size:.5em;background:var(--ink);color:var(--mus);border-radius:8px;padding:2px 12px">開發版</span></h1>""")
     z("""<div class="row" style="margin:18px 0 8px">${o?.day""","""<div class="row" style="margin:18px 0 0">${btn('dvp','','打開測試面板，挑功能體驗','pri big')}${btn('aut','','看遊戲自己玩＋吐槽','teal big')}</div><div class="row" style="margin:10px 0 8px">${o?.day""")
     # 貼圖食材與畫質開關
-    z("\nconst W3=(","\n"+F('food_data.js')+"\nconst W3=(")
+    z("\nconst W3=(","\n"+F('food_data.js')+F('beast_data.js')+"\nconst W3=(")
     z(" const topB=(b,y,x=0,z=0)=>{",F('food3d.js')+" const topB=(b,y,x=0,z=0)=>{if(fdOk){fdP(b,'bunT','#fff',x,y,z);return b}")
     z("geo(){let n=0;for(const q of this.p)n+=","geo(){const p0=this.p.filter(q=>!q[0].fd);let n=0;for(const q of p0)n+=")
     z("let o=0;for(const[g,c,m]of this.p){nm.getNormalMatrix","let o=0;for(const[g,c,m]of p0){nm.getNormalMatrix")
