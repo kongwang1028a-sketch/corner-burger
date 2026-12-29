@@ -117,4 +117,26 @@ def apply(s):
 const gfxPut=()=>W3?.gfxSet(gfx).then(()=>{if(!use3||!S&&mode!='title')return;if(mode=='open'){const on=W3.bon;drawShop();if(on)A.bench()}else if(mode=='title')drawStreet();else if(mode=='hub'){dcShow();hub2()}gfxTab()});
 const gfxTab=()=>{let b=$('#gfxb');if(!b){b=document.createElement('button');b.id='gfxb';b.dataset.a='gfx';b.dataset.v='';document.body.append(b)}b.textContent=gfx=='hi'?'高畫質':'省效能';b.className=gfx=='hi'?'on':'';b.setAttribute('aria-label','切換畫質，目前是'+b.textContent);b.hidden=!W3||!use3};
 /* ========= 準備 / 夜晚 ========= */""")
+    # 廚房設備
+    z("if((i+j)%2)b.a('box',xm?'#b5281f':'#0d7480',-X0-1.5","if((i+j)%2&&!fdOk)b.a('box',xm?'#b5281f':'#0d7480',-X0-1.5")
+    z("  // 煎台\n  const gs=","  if(fdOk)fdTop(bs,X0,Z0,Z1);\n  // 煎台\n  const gs=")
+    z("b.a('box','#8f999c',G.x,.06,G.z,G.w+.2,.2,G.d+.2)","if(fdOk)fdP(b,fd9('grill',3,1.3,G.w+.24,G.d+.24),'#fff',G.x,0,G.z);else b.a('box','#8f999c',G.x,.06,G.z,G.w+.2,.2,G.d+.2)")
+    z("b.a('box','#9aa3a5',F.x,.06,F.z,F.w+.15,.24,F.d+.2);for(let i=0;i<3;i++){const x=F.x+(i-1)*fs;b.a('box',i<nf","if(!fdOk)b.a('box','#9aa3a5',F.x,.06,F.z,F.w+.15,.24,F.d+.2);for(let i=0;i<3;i++){const x=F.x+(i-1)*fs;if(fdOk)fdP(b,fd9(i<nf?'well':'lid',1,1.7,fs*1.005,F.d+.2),'#fff',x,0,F.z);else b.a('box',i<nf")
+    z("if(i<nf){gl.a('box','#e3a52c',x,.205,F.z,fs*.84,.02,F.d*.92);","if(i<nf){if(fdOk)fdP(b,fd9('oil',.85,1.55,fs-.12,F.d+.08,.12),'#fff',x,.19,F.z);else gl.a('box','#e3a52c',x,.205,F.z,fs*.84,.02,F.d*.92);")
+    z("k=new T.Group,c=new B,w=fs*.74,d=F.d*.66;for(","k=new T.Group,c=new B,w=fs*.74,d=F.d*.66;if(fdOk)fdM(c,'basket','#fff',0,0,0,w/.72,1,d);else{for(")
+    z(".a('box','#c3cbcd',0,.26,d/2+.1,.04,.03,.25);k.add(c.m())",".a('box','#c3cbcd',0,.26,d/2+.1,.04,.03,.25)}k.add(c.m())")
+    z("if(!sa)b.a('box','#aab4b7',x,.03,zz,.76,.1,.8)","if(fdOk)fdP(b,sa?'cstr':fd9('pan',.77,.82,Math.min(.79,sp*.985),.82),'#fff',x,0,zz);else if(!sa)b.a('box','#aab4b7',x,.03,zz,.76,.1,.8)")
+    z("b.a('box','#8a4b2a',hx,.04,Hz,Hw,.08,.85);","fdOk?fdP(b,fd9('hold',2.5,.87,Hw,.87),'#fff',hx,0,Hz):b.a('box','#8a4b2a',hx,.04,Hz,Hw,.08,.85);")
+    z("b.a('box',c,x,hh/2,dz-.3,ds*.86,hh,por?.2:.34);if(!por)b.a(","if(fdOk){const w=ds*.9;if(por){fdM(b,'dip','#fff',x,0,dz+.05,w/.5,1,1);fdM(b,'dface',c,x,-.02,dz-.3,w/.52,.24,3)}else{fdM(b,'disp','#fff',x,0,dz-.14,w/.6,1,1);fdM(b,'dface',c,x,0,dz-.14,w/.6,1,1)}}else b.a('box',c,x,hh/2,dz-.3,ds*.86,hh,por?.2:.34);if(!por&&!fdOk)b.a(")
+    z("b.a('box','#38424a',x,.03,dz+.05,ds*.86,.06,.6);const it=add('d'+k","if(!fdOk)b.a('box','#38424a',x,.03,dz+.05,ds*.86,.06,.6);const it=add('d'+k")
+    z("b.a('box','#d99b52',Bx,.05,Bz,por?1.75:1.85,.12,1.45);for(","if(fdOk)fdP(b,fd9('board',1.76,1.46,por?1.78:1.88,1.48),'#fff',Bx,0,Bz);else b.a('box','#d99b52',Bx,.05,Bz,por?1.75:1.85,.12,1.45);if(!fdOk)for(")
+    z("b.a('box','#b9c3c6',bn.tray.x,.01,bn.tray.z,1.15,.02,.82);","fdOk?fdM(b,fd9('pan',.77,.82,1.22,.9),'#fff',bn.tray.x,0,bn.tray.z,1,.25,1):b.a('box','#b9c3c6',bn.tray.x,.01,bn.tray.z,1.15,.02,.82);")
+    z("b.a('tap','#38424a',bn.bin.x,.1,bn.bin.z","if(fdOk)fdP(b,'bin','#fff',bn.bin.x,.02,bn.bin.z);else b.a('tap','#38424a',bn.bin.x,.1,bn.bin.z")
+    z("const b=new B().a('box','#8a4b2a',0,.02,0,1.05,.05,.72);let x=-.28","const b=new B;if(fdOk)fdP(b,'tray','#fff',0,0,0);else b.a('box','#8a4b2a',0,.02,0,1.05,.05,.72);let x=-.28")
+    # 店內廚房
+    z("const[x,,z]=slotPos('fry',i);b.a('box',i<fn?'#8a5a12'","const[x,,z]=slotPos('fry',i);if(fdOk){if(!i)fdP(b,fd9('grill',3,1.3,2.8,1.5),'#fff',-4.7,.942,-6.2);fdP(b,fd9(i<fn?'well':'lid',1,1.7,.95,1.5),'#fff',x,.822,z);if(i<fn)fdP(b,fd9('oil',.85,1.55,.83,1.38,.12),'#fff',x,1.012,z);continue}b.a('box',i<fn?'#8a5a12'")
+    z("if(s.k=='fries')for(let i=0;i<14;i++)","if(fdOk&&at=='fry');else if(s.k=='fries')for(let i=0;i<14;i++)")
+    z("u.m.castShadow=true;g.add(u.m)}}","u.m.castShadow=true;if(fdOk&&at=='fry')fdShopFry(s,u.m);g.add(u.m)}}")
+    z("u.m.sd.forEach((m,i)=>s.k=='bacon'","u.m.dn?.(s.d);u.m.sd.forEach((m,i)=>s.k=='bacon'")
+    z("u.m.material.color.set(raw).lerp(","u.m.fd?.dn(p+bn*2,p+bn*2);u.m.material.color.set(raw).lerp(")
     return s

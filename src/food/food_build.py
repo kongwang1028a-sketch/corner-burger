@@ -1,7 +1,7 @@
 # 用 Blender 做精細食材，再把細節烘焙到輕量模型。輸出 mesh.json 與貼圖 PNG。
 import bpy,math,random,time,sys,json
 from mathutils import Vector,Quaternion,noise
-T0=time.time();R_=int(sys.argv[1]) if len(sys.argv)>1 else 2048;PI=math.pi
+T0=time.time();PRE='';NOB={};CUT=False;SP=2.;BUMP=.18;R_=int(sys.argv[1]) if len(sys.argv)>1 else 2048;PI=math.pi
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.preferences.addon_enable(module='cycles');C=bpy.context;sc=C.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU'
 _c={}
 def hx(h):
@@ -143,8 +143,21 @@ def cry(p,n):
     e=ss(.17,.26,abs(p[1]));v=.55+nz(p,20)*.45;return mix(ramp(v,['#e3a038','#f3c55c','#ffdf8c']),hx('#b9701f'),e*.6),ramp(v,['#ead79a','#f5e8b8','#fdf5d6']),.5
 def nug(h):
     return lathe([(max(.0005,math.sin(PI*i/(70 if h else 8))),math.cos(PI*i/(70 if h else 8)))for i in range((70 if h else 8)+1)],200 if h else 16,lambda r,z,a,t:(lambda p:(lambda k:(p[0]*k*.155,p[1]*k*.125,.075+p[2]*k*.075))(1+nz(p,1.3,6)*.16+(crumbs(p,4.5,h,.13))))(pol(r,z,a)))
-IT=[('bunT',bunT,cunT),('bunB',bunB,cunB),('beef',beef,ceef),('boar',boar,coar),('chicken',chicken,crumbC(13)),('fishf',fish,crumbC(30,.08)),('bacon',bacon,cacon),('cheese',cheese,lambda p,n:(ramp(.55+nz(p,3)*.3-ss(.0,-.09,p[2])*.2,['#ee9c12','#ffb728','#ffc848']),None,.3)),('lettuce',lettuce,cettuce),('tomato',tomato,comato),('pickle',pickle,cickle),('onion',onion,cnion),('egg',egg,cgg),('sauce',sauce,lambda p,n:(ramp(.8+nz(p,6)*.4,['#d8d8d8','#ffffff','#ffffff']),None,.14)),('fry',fry,cry),('nug',nug,lambda p,n:crumbC(28,.06)(p,n))]
-SEED=[]
+def treeR(a):
+    x,y=math.cos(a),math.sin(a);P=[(0,.44),(.17,.2),(.1,.2),(.27,-.03),(.17,-.03),(.36,-.28),(.075,-.28),(.075,-.44),(0,-.44)];P=P+[(-p,q)for p,q in P[-2:0:-1]];b=.05
+    for(ax,ay),(bx,by)in zip(P,P[1:]+P[:1]):
+        ex,ey=bx-ax,by-ay;d=x*ey-y*ex
+        if abs(d)<1e-9:continue
+        t=(ax*ey-ay*ex)/d;u=(ax*y-ay*x)/d
+        if t>0 and -1e-6<=u<=1+1e-6:b=max(b,t)
+    return b
+def hashT(h):
+    R=[treeR(j/(360 if h else 44)*2*PI)for j in range(360 if h else 44)];n=len(R)
+    if h:R=[(R[j-3]+R[j-2]+R[j-1]+R[j]+R[(j+1)%n]+R[(j+2)%n]+R[(j+3)%n])/7 for j in range(n)]
+    def f(r,z,a,t):
+        p=pol(r*R[int(round(a/(2*PI)*n))%n],z,a);k=1+nz(p,9,3)*.05;c=crumbs(p,26,h,.02);return(p[0]*k*(1+c),p[1]*k*(1+c),z+c*(1 if z>.05 else -1)*.8)
+    return lathe(rnd(1,.1,.1,*((80,40)if h else(3,4))),n,f)
+IT=[('hash',hashT,crumbC(26,.05)),('bunT',bunT,cunT),('bunB',bunB,cunB),('beef',beef,ceef),('boar',boar,coar),('chicken',chicken,crumbC(13)),('fishf',fish,crumbC(30,.08)),('bacon',bacon,cacon),('cheese',cheese,lambda p,n:(ramp(.55+nz(p,3)*.3-ss(.0,-.09,p[2])*.2,['#ee9c12','#ffb728','#ffc848']),None,.3)),('lettuce',lettuce,cettuce),('tomato',tomato,comato),('pickle',pickle,cickle),('onion',onion,cnion),('egg',egg,cgg),('sauce',sauce,lambda p,n:(ramp(.8+nz(p,6)*.4,['#d8d8d8','#ffffff','#ffffff']),None,.14)),('fry',fry,cry),('nug',nug,lambda p,n:crumbC(28,.06)(p,n))]
 def sesame():
     g=PI*(3-5**.5);sr=random.Random(9);V,F=[],[]
     for i in range(78):
@@ -153,41 +166,58 @@ def sesame():
         for x,y,z in v:w=1-.35*(y*.5+.5);u=p+n*.003+q@Vector((x*.0135*w,y*.022,z*.0085));V.append(tuple(u))
         F+=[tuple(j+o for j in q_)for q_ in f]
     return V,F
+#--TAIL--
 def mk(name,V,F,x0):
     me=bpy.data.meshes.new(name);me.from_pydata([(v[0]+x0[0],v[1]+x0[1],v[2])for v in V],[],F);me.update();me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=bpy.data.objects.new(name,me);C.collection.objects.link(o);return o
 def fixn(o):
     bpy.ops.object.select_all(action='DESELECT');C.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.remove_doubles(threshold=.00012);bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode='OBJECT')
-HI=[];LO=[];tris={}
+HI=[];LO=[];NB=[];tris={}
 for i,(n,fn,cf)in enumerate(IT):
-    x0=((i%4)*2.,(i//4)*2.);o=mk('H_'+n,*fn(1),x0);fixn(o);me=o.data;N=len(me.vertices);c,r,ro=[],[],[]
+    x0=((i%4)*SP,(i//4)*SP);o=mk('H_'+n,*fn(1),x0);fixn(o);me=o.data;N=len(me.vertices);c,r,ro,mt=[],[],[],[]
     for v in me.vertices:
-        a,b,k=cf((v.co.x-x0[0],v.co.y-x0[1],v.co.z),v.normal);c+=[*a,1];r+=[*(b or a),1];ro.append(k)
+        a,b,k,*g=cf((v.co.x-x0[0],v.co.y-x0[1],v.co.z),v.normal);c+=[*a,1];r+=[*(b or a),1];ro.append(k);mt.append(g[0] if g else 0)
     for nm,d in(('c',c),('cr',r)):me.color_attributes.new(nm,'FLOAT_COLOR','POINT').data.foreach_set('color',d)
-    me.attributes.new('ro','FLOAT','POINT').data.foreach_set('value',ro);HI.append(o)
+    me.attributes.new('ro','FLOAT','POINT').data.foreach_set('value',ro);me.attributes.new('mt','FLOAT','POINT').data.foreach_set('value',mt);HI.append(o)
     if n=='bunT':
         o=mk('H_s',*sesame(),x0);fixn(o);me=o.data;N=len(me.vertices)
         for nm in('c','cr'):me.color_attributes.new(nm,'FLOAT_COLOR','POINT').data.foreach_set('color',[*hx('#f7e6c0'),1]*N)
-        me.attributes.new('ro','FLOAT','POINT').data.foreach_set('value',[.45]*N);HI.append(o)
-    o=mk('L_'+n,*fn(0),x0);fixn(o);me=o.data;me.attributes.new('it','INT','FACE').data.foreach_set('value',[i]*len(me.polygons));LO.append(o);tris[n]=sum(len(p.vertices)-2 for p in me.polygons)
+        me.attributes.new('ro','FLOAT','POINT').data.foreach_set('value',[.45]*N);me.attributes.new('mt','FLOAT','POINT').data.foreach_set('value',[0]*N);HI.append(o)
+    o=mk('L_'+n,*fn(0),x0);fixn(o);me=o.data;me.attributes.new('it','INT','FACE').data.foreach_set('value',[i]*len(me.polygons));
+    if CUT and n not in NOB:
+        import bmesh;bm=bmesh.new();bm.from_mesh(me);bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.normal.z<-.6 and f.calc_center_median().z<.02],context='FACES');bm.to_mesh(me);bm.free()
+    (NB if n in NOB else LO).append((i,o)if n in NOB else o);tris[n]=sum(len(p.vertices)-2 for p in me.polygons)
 def joinO(L):
     bpy.ops.object.select_all(action='DESELECT')
     for o in L:o.select_set(True)
     C.view_layer.objects.active=L[0];bpy.ops.object.join();return C.object
 hi=joinO(HI);lo=joinO(LO);print('面數',tris,'精細',sum(len(p.vertices)-2 for p in hi.data.polygons),round(time.time()-T0,1),'s',flush=True)
 m=bpy.data.materials.new('h');N=m.node_tree.nodes;L=m.node_tree.links;b=N['Principled BSDF'];ac=N.new('ShaderNodeAttribute');ac.attribute_name='c';L.new(ac.outputs['Color'],b.inputs['Base Color']);ar=N.new('ShaderNodeAttribute');ar.attribute_name='ro';L.new(ar.outputs['Fac'],b.inputs['Roughness']);hi.data.materials.clear();hi.data.materials.append(m)
-tc=N.new('ShaderNodeTexCoord');n2=N.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=90;n2.inputs['Detail'].default_value=5;L.new(tc.outputs['Object'],n2.inputs['Vector']);bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.18;bp.inputs['Distance'].default_value=.006;L.new(n2.outputs[0],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+tc=N.new('ShaderNodeTexCoord');n2=N.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=90;n2.inputs['Detail'].default_value=5;L.new(tc.outputs['Object'],n2.inputs['Vector']);bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=BUMP;bp.inputs['Distance'].default_value=.006;L.new(n2.outputs[0],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
 bpy.ops.object.select_all(action='DESELECT');C.view_layer.objects.active=lo;lo.select_set(True);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=1.2,island_margin=.003);bpy.ops.object.mode_set(mode='OBJECT')
 lm=bpy.data.materials.new('l');lo.data.materials.clear();lo.data.materials.append(lm);tn=lm.node_tree.nodes.new('ShaderNodeTexImage');lm.node_tree.nodes.active=tn;sc.world=bpy.data.worlds.new('w');sc.world.light_settings.distance=.5
 hi.select_set(True);lo.select_set(True);C.view_layer.objects.active=lo
 def bake(n,typ,cs,sp,**k):
-    t=time.time();sc.cycles.samples=sp;im=bpy.data.images.new(n,R_,R_);im.colorspace_settings.name=cs;tn.image=im;bpy.ops.object.bake(type=typ,use_selected_to_active=True,cage_extrusion=.03,max_ray_distance=.075,margin=8,**k);im.filepath_raw=f'{n}.png';im.file_format='PNG';im.save();print(n,round(time.time()-t,1),'s',flush=True)
-bake('col','DIFFUSE','sRGB',2,pass_filter={'COLOR'});ac.attribute_name='cr';bake('raw','DIFFUSE','sRGB',2,pass_filter={'COLOR'});bake('nm','NORMAL','Non-Color',2);bake('rg','ROUGHNESS','Non-Color',1);bake('ao','AO','Non-Color',24)
+    t=time.time();sc.cycles.samples=sp;im=bpy.data.images.new(n,R_,R_);im.colorspace_settings.name=cs;tn.image=im;bpy.ops.object.bake(type=typ,use_selected_to_active=True,cage_extrusion=.03,max_ray_distance=.075,margin=8,**k);im.filepath_raw=f'{PRE}{n}.png';im.file_format='PNG';im.save();print(n,round(time.time()-t,1),'s',flush=True)
+bake('col','DIFFUSE','sRGB',2,pass_filter={'COLOR'});
+if not PRE:ac.attribute_name='cr';bake('raw','DIFFUSE','sRGB',2,pass_filter={'COLOR'})
+bake('nm','NORMAL','Non-Color',2);bake('rg','ROUGHNESS','Non-Color',1);bake('ao','AO','Non-Color',24)
+if PRE:ar.attribute_name='mt';bake('mt','ROUGHNESS','Non-Color',1)
 me=lo.data;me.calc_loop_triangles();uv=me.uv_layers.active.data;at=me.attributes['it'].data;cn=me.corner_normals;O={n:dict(p=[],n=[],u=[],i=[],x={})for n,_,_ in IT}
 for t in me.loop_triangles:
-    i=at[t.polygon_index].value;q=O[IT[i][0]];x0=((i%4)*2.,(i//4)*2.)
+    i=at[t.polygon_index].value;q=O[IT[i][0]];x0=((i%4)*SP,(i//4)*SP)
     for l in t.loops:
         v=me.vertices[me.loops[l].vertex_index].co;n=cn[l].vector;u=uv[l].uv;k=tuple(round(a,4)for a in(v.x-x0[0],v.z,x0[1]-v.y,n.x,n.z,-n.y,u.x,u.y))
         if k not in q['x']:q['x'][k]=len(q['x']);q['p']+=k[:3];q['n']+=k[3:6];q['u']+=k[6:]
         q['i'].append(q['x'][k])
+for i,o in NB: # 不佔貼圖：整件借用別的零件上的一點顏色
+    q=O[IT[i][0]];me=o.data;me.calc_loop_triangles();cn=me.corner_normals;x0=((i%4)*SP,(i//4)*SP)
+    def near(k,P):
+        r=O[k];b=min(range(0,len(r['p']),3),key=lambda a:math.dist(r['p'][a:a+3],P)+(0 if r['n'][a+1]>.5 else 9));return r['u'][b//3*2:b//3*2+2]
+    ps=[near(*a)for a in NOB[IT[i][0]][1]]
+    for t in me.loop_triangles:
+        for l in t.loops:
+            v=me.vertices[me.loops[l].vertex_index].co;n=cn[l].vector;p=(v.x-x0[0],v.y-x0[1],v.z);u=ps[NOB[IT[i][0]][0](p)];k=tuple(round(a,4)for a in(p[0],p[2],-p[1],n.x,n.z,-n.y,*u))
+            if k not in q['x']:q['x'][k]=len(q['x']);q['p']+=k[:3];q['n']+=k[3:6];q['u']+=k[6:]
+            q['i'].append(q['x'][k])
 for q in O.values():del q['x']
-json.dump(O,open('mesh.json','w'));print('完成',round(time.time()-T0,1),'s')
+json.dump(O,open(PRE+'mesh.json','w'));print('完成',round(time.time()-T0,1),'s')
