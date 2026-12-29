@@ -1,0 +1,9 @@
+/* ========= 新人物試看（測試面板） ========= */
+let hmv=null;
+function hmOpen(){if(!W3||!use3)return open(`<h2>新人物試看</h2><p>這要 3D 畫面才看得到。到選單切回 3D 就能用。</p>${endRow(btn('dvp','','回測試面板','pri'))}`);dvStop();const h=hmv={a:-.35,t:0,m:2,w:0,z:0,n:0,d:0};
+ open(`<h2>新人物試看</h2><p class="sm">連帽外套女生。用手指左右拖可以轉。</p><div id="hmv" style="height:min(46vh,380px);border:2px solid #2c1613;border-radius:14px;overflow:hidden;touch-action:none"></div><div id="hmb" style="margin-top:12px;display:grid;gap:8px"></div>${endRow(btn('hmc','','叫她來店裡'),btn('dvp','','回測試面板','pri'))}`);hmUi();
+ const e=$('#hmv');let x=0;e.addEventListener('pointerdown',q=>{h.d=1;x=q.clientX;try{e.setPointerCapture(q.pointerId)}catch{}});e.addEventListener('pointermove',q=>{if(h.d){h.a+=(q.clientX-x)*.012;x=q.clientX}});for(const t of['pointerup','pointercancel'])e.addEventListener(t,()=>h.d=0);
+ let l=performance.now();const f=n=>{if(hmv!=h||!$('#hmv'))return;W3.manView(h,Math.min(.05,(n-l)/1000));l=n;requestAnimationFrame(f)};requestAnimationFrame(f)}
+function hmUi(){const h=hmv,e=$('#hmb');if(!h||!e)return;e.innerHTML=`<div class="row">${Object.keys(GXN).map(k=>btn('hmq',k,GXN[k],gfx==k?'on':'')).join('')}</div><div class="row">${[['2','開心'],['1','普通'],['0','生氣']].map(([k,t])=>btn('hms','m'+k,t,h.m==k?'on':'')).join('')}</div><div class="row">${btn('hms','w','走路',h.w?'on':'')}${btn('hms','z','看臉',h.z?'on':'')}${btn('hms','n','換顏色')}</div>`}
+Object.assign(A,{hmo(){hmOpen()},hmq(k){if(gfx==k)return;gfx=k;gfxW=0;try{localStorage.setItem(GXK,k)}catch{}gfxPut()?.then(hmUi)},hms(v){const h=hmv;if(!h)return;if(v[0]=='m')h.m=+v[1];else if(v=='n')h.n=(h.n+1)%4;else h[v]=h[v]?0:1;hmUi()},
+ hmc(){dvReady(2);dvOpen();spawn('stu');const c=D.cust.at(-1);if(c){c.T=CT.find(t=>!['stu','old','tour','karen','office','inf'].includes(t.k))||c.T;c.look=mk({hr:1,o:'hoodie',hc:HC[1],sh:SH[5],hm:1,xl:1})}toast('她走進來了，在櫃台排隊。')}});
