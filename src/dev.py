@@ -2,9 +2,6 @@
 import os
 H=os.path.dirname(os.path.abspath(__file__))+'/dev/'
 F=lambda n:open(H+n).read()
-# 新人物沿用舊版的聖誕帽和鹿角
-def hats(t,s):
-    L=[l for l in s.split('\n')if l.startswith("  if(p.hat=='santa'||")or l.startswith("  if(p.hat=='deer')")];assert len(L)==2,len(L);return t.replace('/*HATS*/','\n'.join(L).replace('h.a(','b.a('))
 def apply(s):
     def z(a,k,n=1):
         nonlocal s
@@ -12,9 +9,9 @@ def apply(s):
     s=s.replace("'corner-burger-","'corner-burger-dev-")
     s=s.replace("<title>街角速食店</title>","<title>街角速食店 開發版</title>")
     z("em{font-style:normal}\n","em{font-style:normal}\n"+F('dev.css'))
-    js=''.join(F(n+'.js') for n in['core','battle','ride','drive','market','contest','party','branch','photo','farm','human','roast'])
+    js=''.join(F(n+'.js') for n in['core','battle','ride','drive','market','contest','party','branch','photo','farm','roast'])
     # 3D
-    z(" return{cardArt,",F('w3dev.js')+F('beast3d.js')+hats(F('human3d.js'),s)+F('w3farm.js')+" return{cardArt,") if s.count(" return{cardArt,")==1 else z("\n return{dcLook",(F('w3dev.js')+F('beast3d.js')+hats(F('human3d.js'),s)+F('w3farm.js')).join(["\n","\n return{dcLook"]))
+    z(" return{cardArt,",F('w3dev.js')+F('room3d.js')+F('bench3d.js')+F('beast3d.js')+F('w3farm.js')+" return{cardArt,") if s.count(" return{cardArt,")==1 else z("\n return{dcLook",(F('w3dev.js')+F('room3d.js')+F('bench3d.js')+F('beast3d.js')+F('w3farm.js')).join(["\n","\n return{dcLook"]))
     z("tickFx(dt);rd.render(sc,cam)","tickFx(dt);dvPre(dt);if(!fmOn())rd.render(sc,cam)",2)
     z("g.userData.hat=c.look.hat;hit(g,1,2.3,.9);return g}","g.userData.hat=c.look.hat;if(c.look.hat=='pty')ptHat(g,c.look.htc);if(c.sc)g.scale.setScalar(c.sc);hit(g,1,2.3,.9);return g}")
     z("setBar(g,c.st=='out'||c.st=='eat'?null:","setBar(g,c.st=='out'||c.st=='eat'||c.st=='pt'?null:")
@@ -52,7 +49,6 @@ def apply(s):
     z("const PG={goal:pgGoal,pet:pgPet,","const PG={goal:pgGoal,ev:pgEv,fm:pgFm,br:pgBr,pet:pgPet,")
     # 新的一天
     z("S.day++;const ww=S.war;newDay();","brDay(news);fmGrow(news);S.day++;const ww=S.war;newDay();if(S.dv?.pt&&FL('party'))news.push('提醒：'+S.dv.pt.n+'的生日會在今天下午一點。');")
-    z('function person3(p0){const p=XL(p0);','function person3(p0){const p=XL(p0);if(fdOk&&hmUse(p))return person4(p);')
     z("petG=(k,col)=>{","petG=(k,col)=>{if(fdOk)return pet3(k,col);")
     # 後山農場：新食材、限定餐點、店在背景繼續營業
     z("cocoa:{n:'熱可可粉',c:6}};","cocoa:{n:'熱可可粉',c:6},tomato:{n:'番茄片',c:6,sp:.15,fm:1},egg:{n:'溏心蛋',c:7,sp:.1,fm:1},boar:{n:'山豬肉排',c:24,sp:.1,fm:1}};")
@@ -95,7 +91,7 @@ def apply(s):
     z("""<div class="tt"><h1>街角速食店</h1>""","""<div class="tt"><h1>街角速食店<br><span style="font-size:.5em;background:var(--ink);color:var(--mus);border-radius:8px;padding:2px 12px">開發版</span></h1>""")
     z("""<div class="row" style="margin:18px 0 8px">${o?.day""","""<div class="row" style="margin:18px 0 0">${btn('dvp','','打開測試面板，挑功能體驗','pri big')}${btn('aut','','看遊戲自己玩＋吐槽','teal big')}</div><div class="row" style="margin:10px 0 8px">${o?.day""")
     # 貼圖食材與畫質開關
-    z("\nconst W3=(","\n"+F('food_data.js')+F('beast_data.js')+F('human_data.js')+"\nconst W3=(")
+    z("\nconst W3=(","\n"+F('food_data.js')+F('beast_data.js')+F('room_data.js')+"\nconst W3=(")
     z(" const topB=(b,y,x=0,z=0)=>{",F('food3d.js')+" const topB=(b,y,x=0,z=0)=>{if(fdOk){fdP(b,'bunT','#fff',x,y,z);return b}")
     z("geo(){let n=0;for(const q of this.p)n+=","geo(){const p0=this.p.filter(q=>!q[0].fd);let n=0;for(const q of p0)n+=")
     z("let o=0;for(const[g,c,m]of this.p){nm.getNormalMatrix","let o=0;for(const[g,c,m]of p0){nm.getNormalMatrix")
@@ -113,7 +109,7 @@ def apply(s):
     z("it.m.sd.forEach((m,i)=>s.k=='bacon'","it.m.dn?.(s.d);it.m.sd.forEach((m,i)=>s.k=='bacon'")
     z("new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;return m});const up=held","new T.MeshLambertMaterial({vertexColors:true}));m.castShadow=true;if(b.p.some(q=>q[0].fd)){m.fd=fdCook();m.add(fdMesh(b.p.filter(q=>q[0].fd),m.fd))}return m});const up=held")
     z("bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.material","bz=cl((s.t-c.t-c.b*.55)/(c.b*.45),0,1);it.m.fd?.dn(q0+bz*2,q0+bz*2);it.m.material")
-    z("petPic,ride,farm,","petPic,gfxSet,manView,ride,farm,")
+    z("petPic,ride,farm,","petPic,gfxSet,ride,farm,")
     z("function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;","function perf(dt){fr++;slow+=dt;if(fr==70){if(slow/fr>.036&&q<3){q++;if(q==2&&fdQ!='old'&&!gfxW){gfxW=1;toast('畫面有點跑不動，可以按「'+GXN[fdQ]+'」換成比較省的畫質。')}")
     z("${btn('skin','',xm?'換回平常造型'","${W3&&use3?btn('gfx','','畫質：'+GXN[gfx],gfx=='hi'?'teal':''):''}${btn('skin','',xm?'換回平常造型'")
     z("\nconst FDD=","\nconst GXK='corner-burger-dev-gfx';const GXN={old:'原版',lo:'省效能',hi:'高畫質'};let gfx='lo',gfxW=0;try{const v=localStorage.getItem(GXK);if(GXN[v])gfx=v}catch{}\nconst FDD=")
@@ -137,7 +133,32 @@ const gfxTab=()=>{let b=$('#gfxb');if(!b){b=document.createElement('button');b.i
     z("b.a('box','#b9c3c6',bn.tray.x,.01,bn.tray.z,1.15,.02,.82);","fdOk?fdM(b,fd9('pan',.77,.82,1.22,.9),'#fff',bn.tray.x,0,bn.tray.z,1,.25,1):b.a('box','#b9c3c6',bn.tray.x,.01,bn.tray.z,1.15,.02,.82);")
     z("b.a('tap','#38424a',bn.bin.x,.1,bn.bin.z","if(fdOk)fdP(b,'bin','#fff',bn.bin.x,.02,bn.bin.z);else b.a('tap','#38424a',bn.bin.x,.1,bn.bin.z")
     z("const b=new B().a('box','#8a4b2a',0,.02,0,1.05,.05,.72);let x=-.28","const b=new B;if(fdOk)fdP(b,'tray','#fff',0,0,0);else b.a('box','#8a4b2a',0,.02,0,1.05,.05,.72);let x=-.28")
+    z("bs.add(b.m(),gl.m(BM));bn.hl=","if(fdOk)benchDeco(b,X0,Z0,Z1,por);bs.add(b.m(),gl.m(BM));bn.hl=")
+    z("bt+=dt;const run=!D.pause,rt=run?dt:0,","bt+=dt;const run=!D.pause,rt=run?dt:0;if(fdOk)benchLive(rt);const ")
+    z("const pl=plate(.78,.24);pl.position.set(0,.05,.5)","const pl=plate(Math.min(.78,sp*.96),.24);pl.position.set(0,.05,.5)")
+    z("g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;","g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);if(fdOk){g.strokeStyle=fg;g.globalAlpha=.55;g.lineWidth=5;g.strokeRect(4,4,c.width-8,c.height-8);g.globalAlpha=1}g.fillStyle=fg;")
+    z("W:por?5.0:10.5,","W:por?5.0:11.2,")
+    z("fdM(b,fd9('pan',.77,.82,1.22,.9),'#fff',bn.tray.x,0,bn.tray.z,1,.25,1)","fdP(b,'tray','#fff',bn.tray.x,0,bn.tray.z,1.12)")
+    z("X0=por?2.75:4.95,Z0=por?-4.35:-2.75,Z1=por?3.75:2.75;","X0=por?2.75:5.9,Z0=por?-4.35:-2.75,Z1=por?3.75:3.3;")
     # 店內廚房
+    z("g.add(b.m());if(food){","g.add(b.m());if(fdOk){const m=aoMt();ao(m,g,0,0,1.5,1.5,1);ao(m,g,0,-1.18,.8,.8,1);ao(m,g,1.15,.1,.8,.8,1)}if(food){")
+    z("floorB(b,gl);wallB(b,gl);\n","if(fdOk)roomBase(b);else{floorB(b,gl);wallB(b,gl)}\n")
+    z("for(let i=0;i<52;i++)for(let j=0;j<3;j++)if((i+j)%2)b.a('box',WL[6]","if(!fdOk)for(let i=0;i<52;i++)for(let j=0;j<3;j++)if((i+j)%2)b.a('box',WL[6]")
+    z("  b.a('box',CT_[5],-2.75,.52","  if(fdOk)roomKit(b,gl,d);else b.a('box',CT_[5],-2.75,.52")
+    z("fn=D.fry.length;b.a('box','#b7c0c2',-4.7","fn=D.fry.length;if(!fdOk)b.a('box','#b7c0c2',-4.7")
+    z("for(let i=0;i<4;i++)b.a('cyl','#c8281f',-5.7+i*.65","if(!fdOk)for(let i=0;i<4;i++)b.a('cyl','#c8281f',-5.7+i*.65")
+    z("  b.a('box','#0d7480',1.15,1.35,-6.6","  if(!fdOk)b.a('box','#0d7480',1.15,1.35,-6.6")
+    z("for(let i=0;i<3;i++)b.a('cyl',['#5a1f16'","if(!fdOk)for(let i=0;i<3;i++)b.a('cyl',['#5a1f16'")
+    z("if(upg('fridge'))b.a('box','#eef1f1',-7.3","if(upg('fridge')&&!fdOk)b.a('box','#eef1f1',-7.3")
+    z("b.a('box','#2c1613',x,3.3,-7.66,2.9,2.3,.12);const m=","if(fdOk)roomWin(b,i,x);else b.a('box','#2c1613',x,3.3,-7.66,2.9,2.3,.12);const m=")
+    z("b.a('box',S.rv[i].col2,x-.3,2.85,-7.56","if(!fdOk)b.a('box',S.rv[i].col2,x-.3,2.85,-7.56")
+    z("const t=sign(S.rv[i].n,1.4,.3,S.rv[i].col);t.position.set(x-.3,3.1,-7.52)","const t=sign(S.rv[i].n,1.4,.3,S.rv[i].col);t.position.set(x-(fdOk?.07:.3),fdOk?3.5:3.1,fdOk?-7.55:-7.52)")
+    z("b.a('box','#2c1613',x,3.4,-7.66,1.36,1.8,.08).a('box',c","(fdOk?rP(b,'pfrm','#6a4630',x,3.4,-7.6,.98):b.a('box','#2c1613',x,3.4,-7.66,1.36,1.8,.08)).a('box',c")
+    z("if(d>0)for(let i=0;i<4;i++){const x=X3(690","if(d>0&&!fdOk)for(let i=0;i<4;i++){const x=X3(690")
+    z("if(d>1)for(const[x,z]of[[12,-6.9]","if(d>1&&!fdOk)for(const[x,z]of[[12,-6.9]")
+    z("leg=p=='square'||p=='mush'?'#8a5a32':p=='moon'?'#c9962f':'#5d6266';\n","leg=p=='square'||p=='mush'?'#8a5a32':p=='moon'?'#c9962f':'#5d6266';if(fdOk)return tblR(b);\n")
+    z("if(k=='plant'){","if(k=='plant'&&fdOk)plantR(b,x,z,1.1);else if(k=='plant'){")
+    z("b=new B().a('tap','#38424a',0,.5,0,.42,1,.42,P).a('cyl','#5d6266',0,1.02,0,.44,.08,.44);if(f>.4)","b=fdOk?rP(new B,'tbin','#fff',0,0,0):new B().a('tap','#38424a',0,.5,0,.42,1,.42,P).a('cyl','#5d6266',0,1.02,0,.44,.08,.44);if(f>.4)")
     z("const[x,,z]=slotPos('fry',i);b.a('box',i<fn?'#8a5a12'","const[x,,z]=slotPos('fry',i);if(fdOk){if(!i)fdP(b,fd9('grill',3,1.3,2.8,1.5),'#fff',-4.7,.942,-6.2);fdP(b,fd9(i<fn?'well':'lid',1,1.7,.95,1.5),'#fff',x,.822,z);if(i<fn)fdP(b,fd9('oil',.85,1.55,.83,1.38,.12),'#fff',x,1.012,z);continue}b.a('box',i<fn?'#8a5a12'")
     z("if(s.k=='fries')for(let i=0;i<14;i++)","if(fdOk&&at=='fry');else if(s.k=='fries')for(let i=0;i<14;i++)")
     z("u.m.castShadow=true;g.add(u.m)}}","u.m.castShadow=true;if(fdOk&&at=='fry')fdShopFry(s,u.m);g.add(u.m)}}")
